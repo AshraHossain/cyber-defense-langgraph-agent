@@ -1,0 +1,1 @@
+../../../.claude/skills/add-detection-rule/SKILL.md
