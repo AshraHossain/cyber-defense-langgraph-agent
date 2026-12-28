@@ -37,8 +37,8 @@ _WAF_RE = re.compile(
     r'(?P<status>\d{3})\s+(?P<bytes>\d+|-)\s+"[^"]*"\s+"(?P<ua>[^"]*)"'
 )
 _DNS_RE = re.compile(
-    r"^(?P<ts>\S+)\s+(?:DNS|FW|FIREWALL)\s+.*?src=(?P<src>[0-9a-fA-F:.]+)\s+"
-    r"dst=(?P<dst>[0-9a-fA-F:.]+)\s+(?:query=(?P<query>\S+))?"
+    r"^(?P<ts>\S+)\s+(?:DNS|FW|FIREWALL)\s+.*?src=(?P<src>[A-Za-z0-9._:-]+)\s+"
+    r"dst=(?P<dst>[A-Za-z0-9._:-]+)\s+(?:query=(?P<query>\S+))?"
     r"(?:.*?bytes_out=(?P<bytes>\d+))?",
     flags=re.IGNORECASE,
 )
