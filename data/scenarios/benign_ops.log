@@ -1,0 +1,4 @@
+10.0.0.10 - - [27/Dec/2026:08:00:00 +0000] "GET /health HTTP/1.1" 200 18 "-" "kube-probe/1.30"
+10.0.0.11 - - [27/Dec/2026:08:01:00 +0000] "GET /readyz HTTP/1.1" 200 64 "-" "kube-probe/1.30"
+Dec 27 08:02:00 app-01 sshd[120]: Accepted publickey for sre-alice from 10.0.0.15 port 44120 ssh2
+2026-12-27T08:03:00Z DNS src=10.0.0.15 dst=10.0.0.2 query=api.internal.corp bytes_out=256

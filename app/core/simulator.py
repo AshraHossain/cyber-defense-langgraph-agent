@@ -102,11 +102,14 @@ def plan_and_simulate_containment(
                     f.evidence_event_ids,
                     requires_hitl=True,
                 )
-            if primary_user:
+            compromised_users = sorted(
+                {e.principal for e in rel_evs if e.status == "success" and e.principal}
+            )
+            for comp_user in compromised_users or ([primary_user] if primary_user else []):
                 _add(
                     "revoke_session",
-                    primary_user,
-                    f"Revoke active sessions for compromised principal '{primary_user}'",
+                    comp_user,
+                    f"Revoke active sessions for compromised principal '{comp_user}'",
                     f.evidence_event_ids,
                     requires_hitl=True,
                 )

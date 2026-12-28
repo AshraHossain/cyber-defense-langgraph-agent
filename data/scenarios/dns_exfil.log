@@ -1,0 +1,2 @@
+2026-12-27T12:00:00Z DNS src=10.0.4.18 dst=8.8.8.8 query=f4c9a1b8e2d7f6a3c5b9d1e8a4f2c7b6x9q2w8m1.exfil.bad.example bytes_out=520000
+2026-12-27T12:00:05Z DNS src=10.0.4.18 dst=8.8.8.8 query=9e2b7d4c1f8a6e3b5d9c2a7f4e1b8d6a3k7p5v9n.exfil.bad.example bytes_out=480000

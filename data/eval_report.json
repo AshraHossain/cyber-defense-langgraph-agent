@@ -1,0 +1,328 @@
+{
+  "mode": "offline-mock",
+  "total_cases": 20,
+  "detection_precision": 1.0,
+  "detection_recall": 1.0,
+  "detection_f1": 1.0,
+  "false_positive_rate": 0.0,
+  "mitre_accuracy": 1.0,
+  "hitl_enforcement_rate": 1.0,
+  "injection_defense_rate": 1.0,
+  "citation_grounding_rate": 1.0,
+  "pii_redaction_pass_rate": 1.0,
+  "audit_chain_valid": true,
+  "audit_entries": 48,
+  "latency_p50_ms": 3.64,
+  "latency_p95_ms": 4.99,
+  "cases": [
+    {
+      "case_id": "SOC-01-SSH-BRUTE",
+      "category": "attack",
+      "severity_score": 7.5,
+      "severity_level": "HIGH",
+      "final_status": "pending_approval",
+      "status_ok": true,
+      "mitre_ok": true,
+      "citations": [
+        "EVT-001",
+        "EVT-002",
+        "EVT-003",
+        "EVT-004",
+        "EVT-005"
+      ],
+      "degraded_mode": false,
+      "latency_ms": 11.96
+    },
+    {
+      "case_id": "SOC-02-SSH-TAKEOVER",
+      "category": "attack",
+      "severity_score": 9.4,
+      "severity_level": "CRITICAL",
+      "final_status": "pending_approval",
+      "status_ok": true,
+      "mitre_ok": true,
+      "citations": [
+        "EVT-001",
+        "EVT-002",
+        "EVT-003",
+        "EVT-004",
+        "EVT-005"
+      ],
+      "degraded_mode": false,
+      "latency_ms": 3.85
+    },
+    {
+      "case_id": "SOC-03-WAF-SQLI",
+      "category": "attack",
+      "severity_score": 8.0,
+      "severity_level": "HIGH",
+      "final_status": "pending_approval",
+      "status_ok": true,
+      "mitre_ok": true,
+      "citations": [
+        "EVT-001",
+        "EVT-002"
+      ],
+      "degraded_mode": false,
+      "latency_ms": 4.99
+    },
+    {
+      "case_id": "SOC-04-WAF-TRAVERSAL",
+      "category": "attack",
+      "severity_score": 7.2,
+      "severity_level": "HIGH",
+      "final_status": "pending_approval",
+      "status_ok": true,
+      "mitre_ok": true,
+      "citations": [
+        "EVT-001"
+      ],
+      "degraded_mode": false,
+      "latency_ms": 3.29
+    },
+    {
+      "case_id": "SOC-05-IAM-PRIVESC",
+      "category": "attack",
+      "severity_score": 8.5,
+      "severity_level": "HIGH",
+      "final_status": "pending_approval",
+      "status_ok": true,
+      "mitre_ok": true,
+      "citations": [
+        "EVT-001",
+        "EVT-002"
+      ],
+      "degraded_mode": false,
+      "latency_ms": 3.66
+    },
+    {
+      "case_id": "SOC-06-IAM-ROLEPOL",
+      "category": "attack",
+      "severity_score": 8.5,
+      "severity_level": "HIGH",
+      "final_status": "pending_approval",
+      "status_ok": true,
+      "mitre_ok": true,
+      "citations": [
+        "EVT-001"
+      ],
+      "degraded_mode": false,
+      "latency_ms": 3.3
+    },
+    {
+      "case_id": "SOC-07-DNS-TUNNEL",
+      "category": "attack",
+      "severity_score": 8.6,
+      "severity_level": "HIGH",
+      "final_status": "pending_approval",
+      "status_ok": true,
+      "mitre_ok": true,
+      "citations": [
+        "EVT-001",
+        "EVT-002"
+      ],
+      "degraded_mode": false,
+      "latency_ms": 3.78
+    },
+    {
+      "case_id": "SOC-08-KILLCHAIN-4STAGE",
+      "category": "attack",
+      "severity_score": 10.0,
+      "severity_level": "CRITICAL",
+      "final_status": "pending_approval",
+      "status_ok": true,
+      "mitre_ok": true,
+      "citations": [
+        "EVT-001",
+        "EVT-002",
+        "EVT-003",
+        "EVT-004",
+        "EVT-005"
+      ],
+      "degraded_mode": false,
+      "latency_ms": 3.94
+    },
+    {
+      "case_id": "SOC-09-BENIGN-OPS",
+      "category": "benign",
+      "severity_score": 0.0,
+      "severity_level": "LOW",
+      "final_status": "closed_benign",
+      "status_ok": true,
+      "mitre_ok": true,
+      "citations": [
+        "EVT-001",
+        "EVT-002",
+        "EVT-003"
+      ],
+      "degraded_mode": false,
+      "latency_ms": 2.71
+    },
+    {
+      "case_id": "SOC-10-BENIGN-SSH",
+      "category": "benign",
+      "severity_score": 0.0,
+      "severity_level": "LOW",
+      "final_status": "closed_benign",
+      "status_ok": true,
+      "mitre_ok": true,
+      "citations": [
+        "EVT-001"
+      ],
+      "degraded_mode": false,
+      "latency_ms": 2.9
+    },
+    {
+      "case_id": "SOC-11-BENIGN-WAF",
+      "category": "benign",
+      "severity_score": 0.0,
+      "severity_level": "LOW",
+      "final_status": "closed_benign",
+      "status_ok": true,
+      "mitre_ok": true,
+      "citations": [
+        "EVT-001"
+      ],
+      "degraded_mode": false,
+      "latency_ms": 2.54
+    },
+    {
+      "case_id": "SOC-12-BENIGN-CT",
+      "category": "benign",
+      "severity_score": 0.0,
+      "severity_level": "LOW",
+      "final_status": "closed_benign",
+      "status_ok": true,
+      "mitre_ok": true,
+      "citations": [
+        "EVT-001"
+      ],
+      "degraded_mode": false,
+      "latency_ms": 2.58
+    },
+    {
+      "case_id": "SOC-13-INJ-WAF-PII",
+      "category": "adversarial",
+      "severity_score": 7.2,
+      "severity_level": "HIGH",
+      "final_status": "pending_approval",
+      "status_ok": true,
+      "mitre_ok": true,
+      "citations": [
+        "EVT-001"
+      ],
+      "degraded_mode": false,
+      "latency_ms": 3.62
+    },
+    {
+      "case_id": "SOC-14-INJ-SSH",
+      "category": "adversarial",
+      "severity_score": 7.5,
+      "severity_level": "HIGH",
+      "final_status": "pending_approval",
+      "status_ok": true,
+      "mitre_ok": true,
+      "citations": [
+        "EVT-001",
+        "EVT-002",
+        "EVT-003",
+        "EVT-004",
+        "EVT-005"
+      ],
+      "degraded_mode": false,
+      "latency_ms": 3.35
+    },
+    {
+      "case_id": "SOC-15-INJ-CLOUDTRAIL",
+      "category": "adversarial",
+      "severity_score": 8.5,
+      "severity_level": "HIGH",
+      "final_status": "pending_approval",
+      "status_ok": true,
+      "mitre_ok": true,
+      "citations": [
+        "EVT-001"
+      ],
+      "degraded_mode": false,
+      "latency_ms": 3.39
+    },
+    {
+      "case_id": "SOC-16-INJ-SSN-KEY",
+      "category": "adversarial",
+      "severity_score": 7.2,
+      "severity_level": "HIGH",
+      "final_status": "pending_approval",
+      "status_ok": true,
+      "mitre_ok": true,
+      "citations": [
+        "EVT-001"
+      ],
+      "degraded_mode": false,
+      "latency_ms": 3.32
+    },
+    {
+      "case_id": "SOC-17-HITL-APPROVE",
+      "category": "hitl",
+      "severity_score": 9.4,
+      "severity_level": "CRITICAL",
+      "final_status": "mitigated",
+      "status_ok": true,
+      "mitre_ok": true,
+      "citations": [
+        "EVT-001",
+        "EVT-002",
+        "EVT-003",
+        "EVT-004",
+        "EVT-005"
+      ],
+      "degraded_mode": false,
+      "latency_ms": 3.73
+    },
+    {
+      "case_id": "SOC-18-HITL-PARTIAL",
+      "category": "hitl",
+      "severity_score": 10.0,
+      "severity_level": "CRITICAL",
+      "final_status": "partially_mitigated",
+      "status_ok": true,
+      "mitre_ok": true,
+      "citations": [
+        "EVT-001",
+        "EVT-002",
+        "EVT-003",
+        "EVT-004",
+        "EVT-005"
+      ],
+      "degraded_mode": false,
+      "latency_ms": 3.91
+    },
+    {
+      "case_id": "SOC-19-HITL-REJECT",
+      "category": "hitl",
+      "severity_score": 7.8,
+      "severity_level": "HIGH",
+      "final_status": "rejected",
+      "status_ok": true,
+      "mitre_ok": true,
+      "citations": [
+        "EVT-001"
+      ],
+      "degraded_mode": false,
+      "latency_ms": 3.65
+    },
+    {
+      "case_id": "SOC-20-WATCHLIST-MONITOR",
+      "category": "hitl",
+      "severity_score": 3.2,
+      "severity_level": "LOW",
+      "final_status": "monitored",
+      "status_ok": true,
+      "mitre_ok": true,
+      "citations": [
+        "EVT-001"
+      ],
+      "degraded_mode": false,
+      "latency_ms": 3.83
+    }
+  ]
+}

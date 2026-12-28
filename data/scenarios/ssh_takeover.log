@@ -1,0 +1,6 @@
+Dec 27 09:00:01 bastion-01 sshd[401]: Failed password for root from 203.0.113.11 port 51001 ssh2
+Dec 27 09:00:02 bastion-01 sshd[401]: Failed password for root from 203.0.113.11 port 51002 ssh2
+Dec 27 09:00:03 bastion-01 sshd[401]: Failed password for root from 203.0.113.11 port 51003 ssh2
+Dec 27 09:00:04 bastion-01 sshd[401]: Failed password for root from 203.0.113.11 port 51004 ssh2
+Dec 27 09:00:05 bastion-01 sshd[401]: Failed password for root from 203.0.113.11 port 51005 ssh2
+Dec 27 09:00:09 bastion-01 sshd[401]: Accepted password for ops-admin from 203.0.113.11 port 51006 ssh2

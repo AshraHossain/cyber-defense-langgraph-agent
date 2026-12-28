@@ -1,0 +1,2 @@
+{"eventTime":"2026-12-27T11:00:00Z","eventName":"AttachUserPolicy","sourceIPAddress":"198.51.100.44","userIdentity":{"userName":"ci-runner"},"requestParameters":{"policyArn":"arn:aws:iam::aws:policy/AdministratorAccess"}}
+{"eventTime":"2026-12-27T11:00:12Z","eventName":"CreateAccessKey","sourceIPAddress":"198.51.100.44","userIdentity":{"userName":"ci-runner"}}

@@ -130,3 +130,14 @@ def test_simulator_and_watchdog_enforce_hitl_and_anti_downgrade():
     assert "EVT-001" in cites
     assert "EVT-999" not in safe_sum
     assert "HIGH" in safe_sum or "T1110" in safe_sum
+
+
+@pytest.mark.unit
+def test_simulator_targets_succeeded_login_principal_not_failed_user():
+    lines = [_ssh_line(f"Dec 27 10:00:0{i}", "Failed", "root", "203.0.113.11") for i in range(5)]
+    lines.append(_ssh_line("Dec 27 10:00:09", "Accepted", "ops-admin", "203.0.113.11"))
+    events, _, _ = parse_logs("\n".join(lines))
+    findings, _, level, _ = detect_threats(events)
+    actions = plan_and_simulate_containment(findings, level, events)
+    revoke_targets = [a.target for a in actions if a.action_type == "revoke_session"]
+    assert revoke_targets == ["ops-admin"]
