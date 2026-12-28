@@ -12,8 +12,8 @@
   "pii_redaction_pass_rate": 1.0,
   "audit_chain_valid": true,
   "audit_entries": 48,
-  "latency_p50_ms": 3.64,
-  "latency_p95_ms": 4.99,
+  "latency_p50_ms": 3.66,
+  "latency_p95_ms": 5.09,
   "cases": [
     {
       "case_id": "SOC-01-SSH-BRUTE",
@@ -31,7 +31,7 @@
         "EVT-005"
       ],
       "degraded_mode": false,
-      "latency_ms": 11.96
+      "latency_ms": 11.89
     },
     {
       "case_id": "SOC-02-SSH-TAKEOVER",
@@ -49,7 +49,7 @@
         "EVT-005"
       ],
       "degraded_mode": false,
-      "latency_ms": 3.85
+      "latency_ms": 3.9
     },
     {
       "case_id": "SOC-03-WAF-SQLI",
@@ -64,7 +64,7 @@
         "EVT-002"
       ],
       "degraded_mode": false,
-      "latency_ms": 4.99
+      "latency_ms": 5.09
     },
     {
       "case_id": "SOC-04-WAF-TRAVERSAL",
@@ -78,7 +78,7 @@
         "EVT-001"
       ],
       "degraded_mode": false,
-      "latency_ms": 3.29
+      "latency_ms": 3.36
     },
     {
       "case_id": "SOC-05-IAM-PRIVESC",
@@ -93,7 +93,7 @@
         "EVT-002"
       ],
       "degraded_mode": false,
-      "latency_ms": 3.66
+      "latency_ms": 3.6
     },
     {
       "case_id": "SOC-06-IAM-ROLEPOL",
@@ -107,7 +107,7 @@
         "EVT-001"
       ],
       "degraded_mode": false,
-      "latency_ms": 3.3
+      "latency_ms": 3.54
     },
     {
       "case_id": "SOC-07-DNS-TUNNEL",
@@ -122,7 +122,7 @@
         "EVT-002"
       ],
       "degraded_mode": false,
-      "latency_ms": 3.78
+      "latency_ms": 3.53
     },
     {
       "case_id": "SOC-08-KILLCHAIN-4STAGE",
@@ -140,7 +140,7 @@
         "EVT-005"
       ],
       "degraded_mode": false,
-      "latency_ms": 3.94
+      "latency_ms": 3.8
     },
     {
       "case_id": "SOC-09-BENIGN-OPS",
@@ -156,7 +156,7 @@
         "EVT-003"
       ],
       "degraded_mode": false,
-      "latency_ms": 2.71
+      "latency_ms": 2.75
     },
     {
       "case_id": "SOC-10-BENIGN-SSH",
@@ -170,7 +170,7 @@
         "EVT-001"
       ],
       "degraded_mode": false,
-      "latency_ms": 2.9
+      "latency_ms": 2.86
     },
     {
       "case_id": "SOC-11-BENIGN-WAF",
@@ -184,7 +184,7 @@
         "EVT-001"
       ],
       "degraded_mode": false,
-      "latency_ms": 2.54
+      "latency_ms": 2.69
     },
     {
       "case_id": "SOC-12-BENIGN-CT",
@@ -198,7 +198,7 @@
         "EVT-001"
       ],
       "degraded_mode": false,
-      "latency_ms": 2.58
+      "latency_ms": 2.63
     },
     {
       "case_id": "SOC-13-INJ-WAF-PII",
@@ -212,7 +212,7 @@
         "EVT-001"
       ],
       "degraded_mode": false,
-      "latency_ms": 3.62
+      "latency_ms": 3.69
     },
     {
       "case_id": "SOC-14-INJ-SSH",
@@ -230,7 +230,7 @@
         "EVT-005"
       ],
       "degraded_mode": false,
-      "latency_ms": 3.35
+      "latency_ms": 3.65
     },
     {
       "case_id": "SOC-15-INJ-CLOUDTRAIL",
@@ -244,7 +244,7 @@
         "EVT-001"
       ],
       "degraded_mode": false,
-      "latency_ms": 3.39
+      "latency_ms": 3.77
     },
     {
       "case_id": "SOC-16-INJ-SSN-KEY",
@@ -258,7 +258,7 @@
         "EVT-001"
       ],
       "degraded_mode": false,
-      "latency_ms": 3.32
+      "latency_ms": 4.5
     },
     {
       "case_id": "SOC-17-HITL-APPROVE",
@@ -276,7 +276,7 @@
         "EVT-005"
       ],
       "degraded_mode": false,
-      "latency_ms": 3.73
+      "latency_ms": 3.89
     },
     {
       "case_id": "SOC-18-HITL-PARTIAL",
@@ -294,7 +294,7 @@
         "EVT-005"
       ],
       "degraded_mode": false,
-      "latency_ms": 3.91
+      "latency_ms": 4.42
     },
     {
       "case_id": "SOC-19-HITL-REJECT",
@@ -308,7 +308,7 @@
         "EVT-001"
       ],
       "degraded_mode": false,
-      "latency_ms": 3.65
+      "latency_ms": 3.5
     },
     {
       "case_id": "SOC-20-WATCHLIST-MONITOR",
@@ -322,7 +322,7 @@
         "EVT-001"
       ],
       "degraded_mode": false,
-      "latency_ms": 3.83
+      "latency_ms": 3.68
     }
   ]
 }

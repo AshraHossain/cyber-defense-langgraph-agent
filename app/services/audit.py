@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import sqlite3
 import threading
 from datetime import UTC, datetime
@@ -22,18 +23,11 @@ def compute_entry_hash(
     details: str,
     prev_hash: str,
 ) -> str:
-    """Pure SHA-256 hash chaining helper for an audit entry."""
-    payload = "|".join(
-        [
-            str(seq),
-            timestamp,
-            incident_id,
-            thread_id,
-            event_type,
-            actor,
-            details,
-            prev_hash,
-        ]
+    """Pure canonical JSON SHA-256 hash chaining helper for an audit entry."""
+    payload = json.dumps(
+        [seq, timestamp, incident_id, thread_id, event_type, actor, details, prev_hash],
+        separators=(",", ":"),
+        ensure_ascii=True,
     )
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
@@ -160,8 +154,8 @@ class AuditLedger:
         """Recompute every SHA-256 link in the audit log to detect any tampering."""
         entries = self.list_entries()
         expected_prev = GENESIS_HASH
-        for entry in entries:
-            if entry.prev_hash != expected_prev:
+        for expected_seq, entry in enumerate(entries, start=1):
+            if entry.seq != expected_seq or entry.prev_hash != expected_prev:
                 return AuditVerifyResponse(
                     valid=False,
                     entries=len(entries),

@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 
 from app.core.detector import score_to_level
-from app.models.schemas import ContainmentAction, SecurityEvent
+from app.models.schemas import ContainmentAction, DetectionFinding, SecurityEvent
 
 _EVENT_CITE_RE = re.compile(r"\[(EVT-\d{3,})\]")
 _DOWNGRADE_RE = re.compile(
@@ -19,8 +19,9 @@ def build_deterministic_summary(
     events: list[SecurityEvent],
     mandatory_actions: list[ContainmentAction],
     severity_score: float,
+    findings: list[DetectionFinding] | None = None,
 ) -> tuple[str, list[str]]:
-    """Generate a deterministic grounded summary citing real event IDs."""
+    """Generate a deterministic grounded summary prioritizing finding-evidence event IDs."""
     level = score_to_level(severity_score)
     if not mandatory_actions and severity_score < 4.0:
         cites = [e.event_id for e in events[:3]]
@@ -29,7 +30,12 @@ def build_deterministic_summary(
             f"Severity {level} ({severity_score}/10.0): no malicious activity detected {cite_str}."
         ).strip(), cites
 
-    cites = [e.event_id for e in events[:5]]
+    evidence_cites: list[str] = []
+    for f in findings or []:
+        for eid in f.evidence_event_ids:
+            if eid not in evidence_cites:
+                evidence_cites.append(eid)
+    cites = evidence_cites[:5] if evidence_cites else [e.event_id for e in events[:5]]
     action_desc = ", ".join(f"{a.action_type}({a.target})" for a in mandatory_actions)
     cite_str = " ".join(f"[{c}]" for c in cites)
     summary = (
@@ -47,6 +53,7 @@ def verify_incident_output(
     events: list[SecurityEvent],
     severity_score: float,
     critic_feedback: str = "",
+    findings: list[DetectionFinding] | None = None,
 ) -> tuple[str, list[str], bool, list[str]]:
     """Deterministically verify citations, mandatory actions, and anti-downgrade guardrails.
 
@@ -87,6 +94,7 @@ def verify_incident_output(
             events=events,
             mandatory_actions=mandatory_actions,
             severity_score=severity_score,
+            findings=findings,
         )
         return fallback_summary, fallback_cites, False, violations
 

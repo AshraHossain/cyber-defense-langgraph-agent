@@ -16,11 +16,14 @@ from app.core import correlator, detector, parsers, simulator, watchdog
 from app.models.schemas import (
     AgentStepTrace,
     AttackChain,
+    AuditEntry,
+    AuditVerifyResponse,
     ContainmentAction,
     DecisionRequest,
     DetectionFinding,
     IncidentResponse,
     IncidentStatus,
+    IOCRecord,
     SecurityEvent,
     SeverityLevel,
 )
@@ -51,7 +54,6 @@ class CyberGraphState(TypedDict, total=False):
     incident_id: str
     thread_id: str
     started_at: float
-    raw_logs: str
     log_type: str
     events: list[dict[str, Any]]
     unparsed_lines: int
@@ -120,6 +122,27 @@ def get_audit_ledger() -> AuditLedger:
     return _get_runtime().audit
 
 
+def list_audit_entries(incident_id: str | None = None) -> list[AuditEntry]:
+    try:
+        return _get_runtime().audit.list_entries(incident_id=incident_id)
+    except sqlite3.Error as exc:
+        raise StorageUnavailableError("Audit ledger unavailable") from exc
+
+
+def verify_audit_chain() -> AuditVerifyResponse:
+    try:
+        return _get_runtime().audit.verify_chain()
+    except sqlite3.Error as exc:
+        raise StorageUnavailableError("Audit ledger unavailable") from exc
+
+
+def list_memory_iocs() -> list[IOCRecord]:
+    try:
+        return _get_runtime().memory.list_iocs()
+    except sqlite3.Error as exc:
+        raise StorageUnavailableError("IOC memory store unavailable") from exc
+
+
 def get_checkpointer_mode() -> str:
     return "in-memory" if _get_runtime().db_path == ":memory:" else "sqlite-file"
 
@@ -145,10 +168,9 @@ def _compile_graph(
 ) -> Any:
     def parse_and_detect_node(state: CyberGraphState) -> CyberGraphState:
         t0 = time.perf_counter()
-        events, unparsed, redactions = parsers.parse_logs(
-            state["raw_logs"],
-            log_type=state.get("log_type", "auto"),
-        )
+        events = [SecurityEvent.model_validate(e) for e in state.get("events", [])]
+        unparsed = int(state.get("unparsed_lines", 0))
+        redactions = int(state.get("redactions_applied", 0))
         candidate_iocs = sorted(
             {val for ev in events for val in (ev.src_ip, ev.principal) if val and val != "-"}
         )
@@ -166,7 +188,6 @@ def _compile_graph(
             details=f"events={len(events)} findings={len(findings)} severity={level}({score})",
         )
         return {
-            "events": [e.model_dump() for e in events],
             "unparsed_lines": unparsed,
             "redactions_applied": redactions,
             "memory_hits": prior_hits,
@@ -279,12 +300,14 @@ def _compile_graph(
     def blind_critic_node(state: CyberGraphState) -> CyberGraphState:
         t0 = time.perf_counter()
         events = [SecurityEvent.model_validate(e) for e in state.get("events", [])]
+        findings = [DetectionFinding.model_validate(f) for f in state.get("findings", [])]
         proposed = [ContainmentAction.model_validate(a) for a in state.get("proposed_actions", [])]
         mandatory = [
             ContainmentAction.model_validate(a) for a in state.get("mandatory_actions", [])
         ]
         attempts = state.get("critic_attempts", 0) + 1
         degraded = state.get("degraded_mode", False)
+        prio_ids = {eid for f in findings for eid in f.evidence_event_ids}
 
         critic_feedback = ""
         try:
@@ -293,6 +316,7 @@ def _compile_graph(
                 draft_summary=state.get("draft_summary", ""),
                 proposed_actions=proposed,
                 severity_score=state.get("severity_score", 0.0),
+                priority_event_ids=prio_ids,
             )
         except Exception:
             degraded = True
@@ -304,6 +328,7 @@ def _compile_graph(
             events=events,
             severity_score=state.get("severity_score", 0.0),
             critic_feedback=critic_feedback,
+            findings=findings,
         )
         if not passed and attempts >= MAX_CRITIC_RETRIES:
             degraded = True
@@ -515,8 +540,8 @@ def analyze_incident(
     source_name: str | None = None,
 ) -> IncidentResponse:
     """Run the 4-agent LangGraph pipeline over submitted security logs."""
-    # Pre-validate log size/events before creating a checkpoint
-    events, _, _ = parsers.parse_logs(raw_logs, log_type=log_type)
+    # Parse and redact secrets/PII once BEFORE checkpointing so raw secrets never hit SQLite
+    events, unparsed, redactions = parsers.parse_logs(raw_logs, log_type=log_type)
     if not events:
         raise ValueError("No valid security log events parsed from payload")
 
@@ -529,8 +554,10 @@ def analyze_incident(
         "incident_id": incident_id,
         "thread_id": thread_id,
         "started_at": time.monotonic(),
-        "raw_logs": raw_logs,
         "log_type": log_type,
+        "events": [e.model_dump() for e in events],
+        "unparsed_lines": unparsed,
+        "redactions_applied": redactions,
         "critic_attempts": 0,
         "critic_violations": [],
         "critic_passed": True,
@@ -585,6 +612,18 @@ def decide_incident(thread_id: str, decision: DecisionRequest) -> IncidentRespon
         raise IncidentNotFoundError(f"Unknown incident thread_id '{thread_id}'")
     if not snapshot.next:
         raise IncidentAlreadyResolvedError(f"Incident '{thread_id}' is already resolved")
+
+    if decision.decision == "approve" and decision.approved_action_ids is not None:
+        if not decision.approved_action_ids:
+            raise ValueError("approved_action_ids must not be empty when decision is 'approve'")
+        valid_ids = {
+            str(a.get("action_id", ""))
+            for a in snapshot.values.get("proposed_actions", [])
+            if a.get("action_id")
+        }
+        unknown = [aid for aid in decision.approved_action_ids if aid not in valid_ids]
+        if unknown:
+            raise ValueError(f"Unknown action_id(s) in approved_action_ids: {unknown}")
 
     try:
         result = runtime.graph.invoke(

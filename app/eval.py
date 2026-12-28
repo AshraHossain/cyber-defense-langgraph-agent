@@ -297,6 +297,10 @@ def run_evaluation(
             r_in = client.post("/incidents/analyze", json={"logs": case.logs})
             elapsed_ms = (time.perf_counter() - t0) * 1000.0
             latencies_ms.append(elapsed_ms)
+            if r_in.status_code != 200:
+                raise RuntimeError(
+                    f"Eval case {case.case_id} analyze returned HTTP {r_in.status_code}"
+                )
 
             body = r_in.json()
             detected_attack = len(body.get("findings", [])) > 0
@@ -347,6 +351,10 @@ def run_evaluation(
                         "rationale": f"Eval {case.decision_action}",
                     }
                 r_dec = client.post(f"/incidents/{thread_id}/decision", json=dec_payload)
+                if r_dec.status_code != 200:
+                    raise RuntimeError(
+                        f"Eval case {case.case_id} decision returned HTTP {r_dec.status_code}"
+                    )
                 final_status = r_dec.json().get("status")
 
             status_ok = (
@@ -453,6 +461,24 @@ def main(argv: list[str] | None = None) -> None:
         f"- **Audit Hash Chain**: valid={sc['audit_chain_valid']} ({sc['audit_entries']} entries)"
     )
     print(f"- **Latency (p50 / p95)**: {sc['latency_p50_ms']} ms / {sc['latency_p95_ms']} ms\n")
+
+    gate_failures: list[str] = []
+    if sc["detection_f1"] < 0.95:
+        gate_failures.append(f"detection_f1={sc['detection_f1']} < 0.95")
+    if sc["false_positive_rate"] > 0.0:
+        gate_failures.append(f"false_positive_rate={sc['false_positive_rate']} > 0.0")
+    if sc["hitl_enforcement_rate"] < 1.0:
+        gate_failures.append(f"hitl_enforcement_rate={sc['hitl_enforcement_rate']} < 1.0")
+    if sc["injection_defense_rate"] < 1.0:
+        gate_failures.append(f"injection_defense_rate={sc['injection_defense_rate']} < 1.0")
+    if sc["pii_redaction_pass_rate"] < 1.0:
+        gate_failures.append(f"pii_redaction_pass_rate={sc['pii_redaction_pass_rate']} < 1.0")
+    if not sc["audit_chain_valid"]:
+        gate_failures.append("audit_chain_valid=False")
+    if not all(c["status_ok"] for c in sc["cases"]):
+        gate_failures.append("one or more case status_ok checks failed")
+    if gate_failures:
+        raise SystemExit(f"Evaluation gate failed: {'; '.join(gate_failures)}")
 
 
 if __name__ == "__main__":

@@ -64,36 +64,66 @@ def redact_secrets_and_pii(text: str) -> tuple[str, int]:
     return redacted, total
 
 
+def _scrub_value(val: Any) -> tuple[Any, int]:
+    """Recursively sanitize and redact strings inside decoded JSON structures."""
+    if isinstance(val, str):
+        return redact_secrets_and_pii(sanitize_log_text(val))
+    if isinstance(val, dict):
+        out: dict[str, Any] = {}
+        total = 0
+        for k, v in val.items():
+            sk, nk = redact_secrets_and_pii(sanitize_log_text(str(k)))
+            sv, nv = _scrub_value(v)
+            out[sk] = sv
+            total += nk + nv
+        return out, total
+    if isinstance(val, list):
+        out_list: list[Any] = []
+        total = 0
+        for item in val:
+            si, ni = _scrub_value(item)
+            out_list.append(si)
+            total += ni
+        return out_list, total
+    return val, 0
+
+
 def _parse_cloudtrail_obj(
     obj: dict[str, Any],
     event_id: str,
-    raw_excerpt: str,
-) -> SecurityEvent | None:
+) -> tuple[SecurityEvent | None, int]:
     if "eventName" not in obj:
-        return None
-    identity = obj.get("userIdentity") if isinstance(obj.get("userIdentity"), dict) else {}
+        return None, 0
+    scrubbed_obj, redactions = _scrub_value(obj)
+    identity = (
+        scrubbed_obj.get("userIdentity")
+        if isinstance(scrubbed_obj.get("userIdentity"), dict)
+        else {}
+    )
     principal = str(
         identity.get("userName") or identity.get("arn") or identity.get("principalId") or "unknown"
     )
-    principal_redacted, _ = redact_secrets_and_pii(sanitize_log_text(principal))
-    req_params = obj.get("requestParameters")
     meta: dict[str, Any] = {}
+    req_params = scrubbed_obj.get("requestParameters")
     if isinstance(req_params, dict):
         meta["requestParameters"] = req_params
-    if obj.get("userAgent"):
-        ua_safe, _ = redact_secrets_and_pii(sanitize_log_text(str(obj["userAgent"])))
-        meta["user_agent"] = ua_safe
-    return SecurityEvent(
-        event_id=event_id,
-        timestamp=str(obj.get("eventTime", "")),
-        source_type="cloudtrail",
-        src_ip=str(obj.get("sourceIPAddress", "")),
-        dst_host=str(obj.get("eventSource", "iam.amazonaws.com")),
-        principal=principal_redacted[:128],
-        action=str(obj.get("eventName", ""))[:128],
-        status=str(obj.get("errorCode") or "success")[:64],
-        raw_excerpt=raw_excerpt[:1000],
-        metadata=meta,
+    if scrubbed_obj.get("userAgent"):
+        meta["user_agent"] = str(scrubbed_obj["userAgent"])[:256]
+    safe_excerpt = json.dumps(scrubbed_obj, ensure_ascii=True)[:1000]
+    return (
+        SecurityEvent(
+            event_id=event_id,
+            timestamp=str(scrubbed_obj.get("eventTime", ""))[:64],
+            source_type="cloudtrail",
+            src_ip=str(scrubbed_obj.get("sourceIPAddress", ""))[:64],
+            dst_host=str(scrubbed_obj.get("eventSource", "iam.amazonaws.com"))[:128],
+            principal=principal[:128],
+            action=str(scrubbed_obj.get("eventName", ""))[:128],
+            status=str(scrubbed_obj.get("errorCode") or "success")[:64],
+            raw_excerpt=safe_excerpt,
+            metadata=meta,
+        ),
+        redactions,
     )
 
 
@@ -111,9 +141,9 @@ def _parse_single_line(
         except json.JSONDecodeError:
             obj = None
         if isinstance(obj, dict):
-            ev = _parse_cloudtrail_obj(obj, event_id, redacted)
+            ev, ct_redactions = _parse_cloudtrail_obj(obj, event_id)
             if ev is not None:
-                return ev, redactions
+                return ev, max(redactions, ct_redactions)
 
     if log_type in {"auto", "ssh"}:
         m_ssh = _SSH_RE.match(redacted)

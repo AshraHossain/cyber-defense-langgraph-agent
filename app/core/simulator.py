@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import shlex
+
 from app.models.schemas import (
     ActionType,
     ContainmentAction,
@@ -23,15 +25,16 @@ def _estimate_disruption(action_type: ActionType, host_count: int) -> Disruption
 
 
 def _rollback_for(action_type: ActionType, target: str) -> str:
+    q = shlex.quote(target)
     templates: dict[ActionType, str] = {
-        "block_ip": f"firewall unblock --ip {target}",
-        "revoke_session": f"auth restore-session --principal {target}",
-        "quarantine_iam_key": f"iam reenable-access-key --principal {target}",
-        "isolate_host": f"edr unisolate --host {target}",
-        "monitor_only": f"siem remove-watchlist --target {target}",
-        "alert_soc": f"soc close-alert --target {target}",
+        "block_ip": f"firewall unblock --ip {q}",
+        "revoke_session": f"auth restore-session --principal {q}",
+        "quarantine_iam_key": f"iam reenable-access-key --principal {q}",
+        "isolate_host": f"edr unisolate --host {q}",
+        "monitor_only": f"siem remove-watchlist --target {q}",
+        "alert_soc": f"soc close-alert --target {q}",
     }
-    return templates[action_type]
+    return templates[action_type][:256]
 
 
 def plan_and_simulate_containment(
@@ -54,7 +57,7 @@ def plan_and_simulate_containment(
         ev_ids: list[str],
         requires_hitl: bool,
     ) -> None:
-        cleaned_target = target.strip() or "unknown"
+        cleaned_target = (target.strip() or "unknown")[:128]
         key = (action_type, cleaned_target)
         if key in seen_pairs:
             return

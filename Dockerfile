@@ -18,6 +18,7 @@ RUN groupadd --gid 10001 appgroup && \
     useradd --uid 10001 --gid appgroup --create-home --shell /sbin/nologin appuser
 
 WORKDIR /app
+RUN mkdir -p /app/state && chown -R appuser:appgroup /app
 COPY --from=builder --chown=appuser:appgroup /app/.venv /app/.venv
 COPY --from=builder --chown=appuser:appgroup /app/app /app/app
 COPY --from=builder --chown=appuser:appgroup /app/data /app/data
