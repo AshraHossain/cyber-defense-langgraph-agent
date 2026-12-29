@@ -25,7 +25,8 @@ COPY --from=builder --chown=appuser:appgroup /app/data /app/data
 
 ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1 \
-    PYTHONDONTWRITEBYTECODE=1
+    PYTHONDONTWRITEBYTECODE=1 \
+    CYBER_DB_PATH="/app/state/cyber_defense.db"
 
 USER appuser
 EXPOSE 8000

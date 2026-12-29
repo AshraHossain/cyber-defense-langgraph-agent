@@ -8,6 +8,7 @@ dev:
 
 lint:
 	uv run ruff check .
+	uv run ruff format --check .
 
 test:
 	uv run pytest --cov=app --cov-report=term-missing --cov-fail-under=80
