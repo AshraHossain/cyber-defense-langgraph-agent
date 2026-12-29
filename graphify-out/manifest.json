@@ -24,28 +24,28 @@
     "semantic_hash": "17ac44f1e599c2aa957f8b51b7950103"
   },
   "app/core/parsers.py": {
-    "mtime": 1798432554.6182618,
-    "seen": 1798433086.5278049,
-    "ast_hash": "a0a42e9cf1d59668fe13c981d4d1cad5",
-    "semantic_hash": "a0a42e9cf1d59668fe13c981d4d1cad5"
+    "mtime": 1798433473.0232272,
+    "seen": 1798507641.328429,
+    "ast_hash": "875084a1626541b6f8f49667141a52e9",
+    "semantic_hash": "875084a1626541b6f8f49667141a52e9"
   },
   "app/core/simulator.py": {
-    "mtime": 1798432948.7779796,
-    "seen": 1798433086.5278049,
-    "ast_hash": "ea16f511d536beb7c7fe9ca99c0c4525",
-    "semantic_hash": "ea16f511d536beb7c7fe9ca99c0c4525"
+    "mtime": 1798433402.9464548,
+    "seen": 1798507641.328429,
+    "ast_hash": "aeabdcfa3614e3740162fb437c9cd4fa",
+    "semantic_hash": "aeabdcfa3614e3740162fb437c9cd4fa"
   },
   "app/core/watchdog.py": {
-    "mtime": 1798432522.166928,
-    "seen": 1798433086.5278049,
-    "ast_hash": "7633d4ca9bc890955eb9ead966d0e1a4",
-    "semantic_hash": "7633d4ca9bc890955eb9ead966d0e1a4"
+    "mtime": 1798433402.973955,
+    "seen": 1798507641.3284302,
+    "ast_hash": "bfd9599d09ba2d3545596401baae4d09",
+    "semantic_hash": "bfd9599d09ba2d3545596401baae4d09"
   },
   "app/eval.py": {
-    "mtime": 1798432863.6229095,
-    "seen": 1798433086.527806,
-    "ast_hash": "92b1add23964a9dfebcca290d05cd0a9",
-    "semantic_hash": "92b1add23964a9dfebcca290d05cd0a9"
+    "mtime": 1798433464.3905146,
+    "seen": 1798507641.3284302,
+    "ast_hash": "8c9baa069e6afe9496525cdfaf04fd04",
+    "semantic_hash": "8c9baa069e6afe9496525cdfaf04fd04"
   },
   "app/main.py": {
     "mtime": 1798432790.685251,
@@ -72,16 +72,16 @@
     "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
   "app/routers/audit.py": {
-    "mtime": 1798432768.4432027,
-    "seen": 1798433086.527807,
-    "ast_hash": "4bd2b015fb591fb574ca7f7a00b042ed",
-    "semantic_hash": "4bd2b015fb591fb574ca7f7a00b042ed"
+    "mtime": 1798433415.216704,
+    "seen": 1798507641.328432,
+    "ast_hash": "3b6d697c126006ebf7cba2f9a4f81000",
+    "semantic_hash": "3b6d697c126006ebf7cba2f9a4f81000"
   },
   "app/routers/incidents.py": {
-    "mtime": 1798432768.4191933,
-    "seen": 1798433086.527808,
-    "ast_hash": "c0b1d27014c4e426314fdaa452863128",
-    "semantic_hash": "c0b1d27014c4e426314fdaa452863128"
+    "mtime": 1798433464.3645482,
+    "seen": 1798507641.3284328,
+    "ast_hash": "4b75f0f7e619461b9245c22119071934",
+    "semantic_hash": "4b75f0f7e619461b9245c22119071934"
   },
   "app/services/__init__.py": {
     "mtime": 1798432364.7017555,
@@ -90,10 +90,10 @@
     "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
   "app/services/audit.py": {
-    "mtime": 1798432641.2943006,
-    "seen": 1798433086.527808,
-    "ast_hash": "d646a463d2c523212c525bdbc075ec50",
-    "semantic_hash": "d646a463d2c523212c525bdbc075ec50"
+    "mtime": 1798433402.9952524,
+    "seen": 1798507641.328434,
+    "ast_hash": "469bd30f3b08f8296a9cbae102f85ef4",
+    "semantic_hash": "469bd30f3b08f8296a9cbae102f85ef4"
   },
   "app/services/containment.py": {
     "mtime": 1798432622.8976622,
@@ -102,16 +102,16 @@
     "semantic_hash": "5148b17b0aaeba40e2fc079109d43f65"
   },
   "app/services/gemini.py": {
-    "mtime": 1798432641.3555076,
-    "seen": 1798433086.5278091,
-    "ast_hash": "b2377fc194532be61cba06ee9f0d20e2",
-    "semantic_hash": "b2377fc194532be61cba06ee9f0d20e2"
+    "mtime": 1798433481.9029088,
+    "seen": 1798507641.328435,
+    "ast_hash": "152166c5e3d39a03d7277d9a29816131",
+    "semantic_hash": "152166c5e3d39a03d7277d9a29816131"
   },
   "app/services/graph.py": {
-    "mtime": 1798432726.1377387,
-    "seen": 1798433086.5278091,
-    "ast_hash": "56b9a2e4b7495f90d7a30b0a986a1a03",
-    "semantic_hash": "56b9a2e4b7495f90d7a30b0a986a1a03"
+    "mtime": 1798433464.3325353,
+    "seen": 1798507641.328435,
+    "ast_hash": "8b7cd7beb6a2df66309bc3e2f6a1165d",
+    "semantic_hash": "8b7cd7beb6a2df66309bc3e2f6a1165d"
   },
   "app/services/memory.py": {
     "mtime": 1798432641.329175,
@@ -120,10 +120,10 @@
     "semantic_hash": "80602db233e4674494648a09c1f03a3e"
   },
   "data/eval_report.json": {
-    "mtime": 1798433066.3506336,
-    "seen": 1798433086.52781,
-    "ast_hash": "b4e118968199db89bbe513d8b4984054",
-    "semantic_hash": "b4e118968199db89bbe513d8b4984054"
+    "mtime": 1798433484.3121674,
+    "seen": 1798507641.328436,
+    "ast_hash": "c9347ab5a53ea428aac50e913c3ee902",
+    "semantic_hash": "c9347ab5a53ea428aac50e913c3ee902"
   },
   "data/eval_report_live.json": {
     "mtime": 1798433025.696967,
@@ -178,5 +178,143 @@
     "seen": 1798433086.5278132,
     "ast_hash": "da177e6f92180226f2dac504eacbd389",
     "semantic_hash": "da177e6f92180226f2dac504eacbd389"
+  },
+  "tests/test_security_review_fixes.py": {
+    "mtime": 1798433473.0232246,
+    "seen": 1798507641.32844,
+    "ast_hash": "34938854bdce5dbf979ed4b14f98b317",
+    "semantic_hash": "34938854bdce5dbf979ed4b14f98b317"
+  },
+  ".agents/rules/core.md": {
+    "mtime": 1798432357.578165,
+    "seen": 1798507641.3284411,
+    "ast_hash": "0fd7803e2708ab2425988b19d4906a7f",
+    "semantic_hash": "0fd7803e2708ab2425988b19d4906a7f"
+  },
+  ".agents/rules/models-and-tests.md": {
+    "mtime": 1798432357.6412895,
+    "seen": 1798507641.328442,
+    "ast_hash": "acec961a7581cb5e036d4440447c37d7",
+    "semantic_hash": "acec961a7581cb5e036d4440447c37d7"
+  },
+  ".agents/rules/routers.md": {
+    "mtime": 1798432357.598506,
+    "seen": 1798507641.328442,
+    "ast_hash": "42831503cc803cf47db63917ec67af7c",
+    "semantic_hash": "42831503cc803cf47db63917ec67af7c"
+  },
+  ".agents/rules/services.md": {
+    "mtime": 1798432357.624001,
+    "seen": 1798507641.328442,
+    "ast_hash": "4b8304a9bda5c4fc524096b12348448c",
+    "semantic_hash": "4b8304a9bda5c4fc524096b12348448c"
+  },
+  ".agents/skills/add-detection-rule/SKILL.md": {
+    "mtime": 1798432357.6605408,
+    "seen": 1798507641.3284428,
+    "ast_hash": "80f7deb719d5e3dc0715e723f1e445bb",
+    "semantic_hash": "80f7deb719d5e3dc0715e723f1e445bb"
+  },
+  ".agents/skills/hitl-incident-runbook/SKILL.md": {
+    "mtime": 1798432357.68011,
+    "seen": 1798507641.3284428,
+    "ast_hash": "88c54db8a52500ac2832d28545fe4005",
+    "semantic_hash": "88c54db8a52500ac2832d28545fe4005"
+  },
+  ".claude/rules/core.md": {
+    "mtime": 1798432357.578165,
+    "seen": 1798507641.3284428,
+    "ast_hash": "0fd7803e2708ab2425988b19d4906a7f",
+    "semantic_hash": "0fd7803e2708ab2425988b19d4906a7f"
+  },
+  ".claude/rules/models-and-tests.md": {
+    "mtime": 1798432357.6412895,
+    "seen": 1798507641.328444,
+    "ast_hash": "acec961a7581cb5e036d4440447c37d7",
+    "semantic_hash": "acec961a7581cb5e036d4440447c37d7"
+  },
+  ".claude/rules/routers.md": {
+    "mtime": 1798432357.598506,
+    "seen": 1798507641.328444,
+    "ast_hash": "42831503cc803cf47db63917ec67af7c",
+    "semantic_hash": "42831503cc803cf47db63917ec67af7c"
+  },
+  ".claude/rules/services.md": {
+    "mtime": 1798432357.624001,
+    "seen": 1798507641.328444,
+    "ast_hash": "4b8304a9bda5c4fc524096b12348448c",
+    "semantic_hash": "4b8304a9bda5c4fc524096b12348448c"
+  },
+  ".claude/skills/add-detection-rule/SKILL.md": {
+    "mtime": 1798432357.6605408,
+    "seen": 1798507641.328445,
+    "ast_hash": "80f7deb719d5e3dc0715e723f1e445bb",
+    "semantic_hash": "80f7deb719d5e3dc0715e723f1e445bb"
+  },
+  ".claude/skills/hitl-incident-runbook/SKILL.md": {
+    "mtime": 1798432357.68011,
+    "seen": 1798507641.328445,
+    "ast_hash": "88c54db8a52500ac2832d28545fe4005",
+    "semantic_hash": "88c54db8a52500ac2832d28545fe4005"
+  },
+  ".github/workflows/ci.yml": {
+    "mtime": 1798432307.3726513,
+    "seen": 1798507641.328446,
+    "ast_hash": "93e97360133be9b13a3aac9d976c3660",
+    "semantic_hash": "93e97360133be9b13a3aac9d976c3660"
+  },
+  "AGENTS.md": {
+    "mtime": 1798432336.4294868,
+    "seen": 1798507641.328446,
+    "ast_hash": "a6023718df62850ceb758cb637a026b1",
+    "semantic_hash": "a6023718df62850ceb758cb637a026b1"
+  },
+  "CLAUDE.md": {
+    "mtime": 1798432336.4542866,
+    "seen": 1798507641.328446,
+    "ast_hash": "78adac53c57fd5c6807c54344f4db7ed",
+    "semantic_hash": "78adac53c57fd5c6807c54344f4db7ed"
+  },
+  "GEMINI.md": {
+    "mtime": 1798432336.4714751,
+    "seen": 1798507641.3284469,
+    "ast_hash": "de544a32001cf3e965afb9ee017320c0",
+    "semantic_hash": "de544a32001cf3e965afb9ee017320c0"
+  },
+  "PLANNING.md": {
+    "mtime": 1798432336.4090023,
+    "seen": 1798507641.3284469,
+    "ast_hash": "96ceecfa6c7af48702a50da5c940b0c3",
+    "semantic_hash": "96ceecfa6c7af48702a50da5c940b0c3"
+  },
+  "README.md": {
+    "mtime": 1798507421.1196735,
+    "seen": 1798507641.3284469,
+    "ast_hash": "a720b9076cfef869e27392cf898eb34f",
+    "semantic_hash": "a720b9076cfef869e27392cf898eb34f"
+  },
+  "SECURITY.md": {
+    "mtime": 1798432336.4922237,
+    "seen": 1798507641.3284469,
+    "ast_hash": "c82b7d5ff0789b3319ff435ed90a1a0a",
+    "semantic_hash": "c82b7d5ff0789b3319ff435ed90a1a0a"
+  },
+  "TASK.md": {
+    "mtime": 1798433056.2935026,
+    "seen": 1798507641.328448,
+    "ast_hash": "846351b3ae6422efbe3bfc0bb3fbe006",
+    "semantic_hash": "846351b3ae6422efbe3bfc0bb3fbe006"
+  },
+  "docs/superpowers/plans/2026-12-27-cyber-defense-langgraph-agent.md": {
+    "mtime": 1798432307.223369,
+    "seen": 1798507641.328448,
+    "ast_hash": "7d7e275c5f11513c4c0a044ce850ea8a",
+    "semantic_hash": "7d7e275c5f11513c4c0a044ce850ea8a"
+  },
+  "docs/superpowers/specs/2026-12-27-cyber-defense-langgraph-agent-design.md": {
+    "mtime": 1798432307.2138689,
+    "seen": 1798507641.328449,
+    "ast_hash": "3e029769af0f32f8d2cd8374364d6bc5",
+    "semantic_hash": "3e029769af0f32f8d2cd8374364d6bc5"
   }
 }
