@@ -1,6 +1,7 @@
 # AI Cyber-Defense Multi-Agent System (`cyber-defense-langgraph-agent`)
 
-![Coverage](https://img.shields.io/badge/coverage-93.2%25-brightgreen)
+[![CI](https://github.com/AshraHossain/cyber-defense-langgraph-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/AshraHossain/cyber-defense-langgraph-agent/actions)
+![Coverage](https://img.shields.io/badge/coverage-92.0%25-brightgreen)
 ![Python](https://img.shields.io/badge/python-3.12%2B-blue)
 ![LangGraph](https://img.shields.io/badge/LangGraph-SqliteSaver%20%2B%20HITL-0F766E)
 ![Gemini](https://img.shields.io/badge/Google%20Gemini-2.5%20Flash-4F46E5)
